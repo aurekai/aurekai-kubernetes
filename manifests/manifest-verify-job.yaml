@@ -1,0 +1,19 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: aurekai-manifest-verify
+  labels:
+    app.kubernetes.io/part-of: aurekai
+    aurekai.io/template: "manifest-verify"
+spec:
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: akai
+          image: ghcr.io/aurekai/aurekai:0.8.0-alpha.4
+          command: ["/bin/sh", "-c"]
+          args: ["akai verify --manifest artifact.json --json"]
+          env:
+            - name: AUREKAI_VERSION
+              value: "0.8.0-alpha.4"

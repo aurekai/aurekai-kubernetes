@@ -1,0 +1,19 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: aurekai-semantic-cache-bench
+  labels:
+    app.kubernetes.io/part-of: aurekai
+    aurekai.io/template: "semantic-cache-bench"
+spec:
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: akai
+          image: ghcr.io/aurekai/aurekai:0.8.0-alpha.4
+          command: ["/bin/sh", "-c"]
+          args: ["akai cache bench --queries 100 --json"]
+          env:
+            - name: AUREKAI_VERSION
+              value: "0.8.0-alpha.4"

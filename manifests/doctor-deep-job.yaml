@@ -1,0 +1,19 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: aurekai-doctor-deep
+  labels:
+    app.kubernetes.io/part-of: aurekai
+    aurekai.io/template: "doctor-deep"
+spec:
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: akai
+          image: ghcr.io/aurekai/aurekai:0.8.0-alpha.4
+          command: ["/bin/sh", "-c"]
+          args: ["akai doctor --deep --json"]
+          env:
+            - name: AUREKAI_VERSION
+              value: "0.8.0-alpha.4"
